@@ -2,7 +2,7 @@
 # Licensed under the LGPL v2.1, see the file COPYING.LIB in this tarball.
 
 TESTS := dltest dltest2 dlstatic test1 test2 test3 dlundef dlafk dladdr \
-	testscope nodelete nodelete1 tst-origin \
+	testscope nodelete nodelete1 tst-origin dlleak \
 	dladdr-pie dltest-pie dlundef-pie
 
 LDFLAGS_libtest.so := -lpthread
@@ -20,6 +20,7 @@ LDFLAGS_test2    := -ldl
 LDFLAGS_test3    := -ldl ./libtest1.so ./libtest2.so -Wl,-rpath,.
 LDFLAGS_dladdr   := -ldl
 LDFLAGS_testscope:= -ldl
+LDFLAGS_dlleak   := -ldl
 LDFLAGS_tst-origin:= -ldl -Wl,-rpath,\$$ORIGIN/testlib
 
 # PIE builds: the executable is ET_DYN, so dladdr/dlopen/dlsym have to
@@ -79,6 +80,12 @@ LDFLAGS_libtest3.so := -lpthread -Wl,-rpath,.
 LDFLAGS_libC.so := -ldl
 LDFLAGS_libB.so := ./libC.so -Wl,-rpath,.
 LDFLAGS_libA.so := ./libB.so -Wl,-rpath,.
+
+dlleak: libleakresident.so libleakplugin.so
+libleakresident.so: libleakdep.so
+libleakplugin.so: libleakresident.so
+LDFLAGS_libleakresident.so := ./libleakdep.so -Wl,-rpath,.
+LDFLAGS_libleakplugin.so := ./libleakresident.so -Wl,-rpath,.
 
 nodelete: nodelmod1.so nodelmod2.so nodelmod3.so
 nodelmod3.so: nodelmod4.so
