@@ -19,6 +19,11 @@
 
 int main(void)
 {
+#if defined(__GLIBC__) && !defined(__UCLIBC__)
+	/* glibc removed stime() from its API in 2.31.  */
+	puts("SKIP: stime() is not available in glibc");
+	return 23;
+#else
 	struct timespec real, mono0, mono1;
 	time_t now, after;
 	int r, e, err = 0, restore = 1;
@@ -69,4 +74,5 @@ int main(void)
 	}
 
 	return err;
+#endif
 }
