@@ -30,7 +30,7 @@ static pthread_barrier_t* b = NULL;
    libpthread/nptl/sysdeps/<arch>/pthreaddef.h.  */
 #if defined __nios2__
 # define TCB_ALIGNMENT 4
-#elif defined __arc__ || defined __metag__ || defined __sh__
+#elif defined __arc__ || defined __metag__ || defined __s390__ || defined __sh__
 # define TCB_ALIGNMENT 8
 #else
 # define TCB_ALIGNMENT 16

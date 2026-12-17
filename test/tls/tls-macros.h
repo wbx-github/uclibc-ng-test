@@ -96,6 +96,10 @@
 #include <tls-macros-riscv.h>
 #endif
 
+#ifdef __s390x__
+#include <tls-macros-s390.h>
+#endif
+
 #ifdef __sh__
 #include <tls-macros-sh.h>
 #endif
