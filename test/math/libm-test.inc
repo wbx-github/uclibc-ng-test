@@ -3500,15 +3500,15 @@ signbit_test (void)
 
   START (signbit);
 
-  TEST_f_b (signbit, 0, 0);
+  TEST_f_b (signbit, 0.0, 0);
   TEST_f_b (signbit, minus_zero, 1);
   TEST_f_b (signbit, plus_infty, 0);
   TEST_f_b (signbit, minus_infty, 1);
 
   /* signbit (x) != 0 for x < 0.  */
-  TEST_f_b (signbit, -1, 1);
+  TEST_f_b (signbit, -1.0, 1);
   /* signbit (x) == 0 for x >= 0.  */
-  TEST_f_b (signbit, 1, 0);
+  TEST_f_b (signbit, 1.0, 0);
 
   END (signbit);
 }
