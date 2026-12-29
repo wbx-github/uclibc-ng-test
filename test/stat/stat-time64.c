@@ -41,8 +41,10 @@ main (int argc, char *argv[])
     clock_moved = 1;
 
     /* hack to get a tempfile name w/out using tmpname()
-     * as that func causes a link time warning */
-    sprintf(name, "%s-uClibc-test.XXXXXX", __FILE__);
+     * as that func causes a link time warning.
+     * Use /tmp, on a NFS root the timestamps are set by the server,
+     * whose clock is not changed by this test. */
+    sprintf(name, "/tmp/stat-time64-uClibc-test.XXXXXX");
     fd = mkstemp(name);
 
     assert(stat (name, &st) == 0)
